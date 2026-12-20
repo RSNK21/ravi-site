@@ -134,7 +134,7 @@ function photo(i){const n=photos.length,[p,c]=photos[i];modal('<img class="large
    earlier ones tucked behind it to the left. One spring drives everything. */
 if($('deck')){
   const deck=$('deck'),N=photos.length,still=matchMedia('(prefers-reduced-motion: reduce)').matches
-  deck.innerHTML=photos.map(([p,c,o],i)=>'<div class="card" data-i="'+i+'"><img src="'+src(p)+'" alt="'+c+'" style="object-position:'+o+'"'+(i>3?' loading="lazy"':'')+' draggable="false"><div class="dim"></div></div>').join('')
+  deck.innerHTML=photos.map(([p,c,o],i)=>'<div class="card" data-i="'+i+'"><img '+(i<4?'src':'data-src')+'="'+src(p)+'" alt="'+c+'" style="object-position:'+o+'" decoding="async" draggable="false"><div class="dim"></div></div>').join('')
   const cards=[...deck.children],dims=cards.map(c=>c.lastChild)
   let pos=0,target=0,vel=0,raf=0,drag=null,cw=0,last=-1
   const measure=()=>{cw=cards[0].offsetWidth}
@@ -149,7 +149,7 @@ if($('deck')){
       dims[i].style.opacity=dim.toFixed(3)
     })
     const k=Math.round(Math.min(N-1,Math.max(0,pos)))
-    if(k!==last){last=k;$('cap').textContent=photos[k][1];$('deckCount').textContent=String(k+1).padStart(2,'0')+' of '+N
+    if(k!==last){last=k;for(let n=Math.max(0,k-3);n<=Math.min(N-1,k+3);n++){const im=cards[n].firstChild;if(im.dataset.src){im.src=im.dataset.src;delete im.dataset.src}};$('cap').textContent=photos[k][1];$('deckCount').textContent=String(k+1).padStart(2,'0')+' of '+N
       $('deckPrev').disabled=k===0;$('deckNext').disabled=k===N-1
       cards.forEach((c,i)=>c.setAttribute('aria-hidden',i!==k))}
   }
@@ -166,13 +166,13 @@ if($('deck')){
   deck.addEventListener('pointerdown',e=>{if(e.button)return;deck.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,p:pos,t:performance.now(),moved:false,el:e.target.closest('.card'),hist:[[performance.now(),pos]]};deck.classList.add('dragging');run()})
   deck.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x
     if(Math.abs(dx)>6)drag.moved=true
-    let p=drag.p-dx/(cw*.62);if(p<0)p=p*.35;if(p>N-1)p=N-1+(p-N+1)*.35
+    let p=drag.p-dx/(cw*.8);if(p<0)p=p*.35;if(p>N-1)p=N-1+(p-N+1)*.35
     pos=p;drag.hist.push([performance.now(),pos]);if(drag.hist.length>6)drag.hist.shift()})
   const end=e=>{if(!drag)return;deck.classList.remove('dragging')
     const h=drag.hist,a=h[0],b=h[h.length-1],v=(b[1]-a[1])/Math.max(16,b[0]-a[0])*1000
     const moved=drag.moved,c=drag.el;drag=null
     if(!moved){if(c){const i=+c.dataset.i;i===Math.round(pos)?photo(i):go(i)}return}
-    vel=0;go(pos+v*.18)}
+    vel=0;const fling=Math.max(-2,Math.min(2,v*.12));go(pos+fling)}
   deck.addEventListener('pointerup',end);deck.addEventListener('pointercancel',end)
   let wheelT=0
   deck.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault()
