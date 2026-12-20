@@ -3,18 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Through the Years | Dr. R. Visweswaran</title>
+<title>Through the years · Dr. R. Visweswaran</title>
 <meta name="description" content="A timeline of Dr. R. Visweswaran's life in music.">
-<link rel="preload" href="assets/fonts/cormorant-garamond-medium.ttf" as="font" type="font/ttf" crossorigin>
+<meta name="theme-color" content="#2a1012">
+<meta property="og:title" content="Through the years · Dr. R. Visweswaran"><meta property="og:description" content="A timeline of Dr. R. Visweswaran's life in music."><meta property="og:image" content="https://veenamaestrovisweswaran.com/assets/img/hero-singing.jpg">
+<link rel="preload" href="assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body data-start="years">
-<header><div class=wrap><a class=brand href="index.html">The Veena Maestro<span>Mysuru, India</span></a><button class=listen onclick="listen()"><i class=wave><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i> Listen</button><button id=menu aria-expanded=false aria-controls=contents>Menu</button><nav id=contents><div class=navImage><img id=navPhoto alt="" src="assets/img/photo-03.jpg"></div><div class=navList><a href="index.html">Home</a><a href="about.html">The Maestro</a><a href="music.html">Music Library</a><a href="works.html">Vāggēyakāra</a><a href="books.html">Books & Writings</a><a href="awards.html">Honours</a><a href="years.html">Through the Years</a><a href="media.html">Media</a><a href="archive.html">Digital Archive</a><a href="contact.html">Contact</a></div></nav></div></header>
-<main>
-<article data-page="years" class="active"><div class="mast years"><div class=wrap><small>Mysuru　 /　 A musical life</small><h2>Through the Years</h2></div></div><section class="wrap grid"><div><img class=portrait src="assets/img/photo-14.jpg" alt="A close view of the veena in performance"><p class=sub>Photographs from the artist’s collection are undated.</p></div><div id=timeline></div></section></article>
-</main>
-<footer><div class=wrap><div class=brand>Dr. R. Visweswaran</div><a href="mailto:ramaiahvisweswaran@gmail.com">ramaiahvisweswaran@gmail.com</a><button onclick="window.scrollTo(0,0)">Back to top ↑</button></div><div class="wrap foot"><a href="index.html">Home</a><a href="about.html">The Maestro</a><a href="music.html">Music Library</a><a href="works.html">Vāggēyakāra</a><a href="books.html">Books & Writings</a><a href="awards.html">Honours</a><a href="years.html">Through the Years</a><a href="media.html">Media</a><a href="archive.html">Digital Archive</a><a href="contact.html">Contact</a></div></footer><dialog id=pop><button id=close aria-label="Close" onclick="$('pop').close()">×</button><div id=content></div></dialog>
-<div hidden id=player class=row><div id=now></div><button aria-label="Previous recording" onclick="step(-1)">❮</button><audio controls id=sound></audio><button aria-label="Next recording" onclick="step(1)">❯</button><button aria-label="Close player" onclick="stopAudio()">✕</button></div>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="index.html"><b>Dr. R. Visweswaran</b><span>The veena maestro of Mysuru</span></a>
+<nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="about.html">The maestro</a><a href="music.html">Music library</a><a href="works.html">Vāggēyakāra</a><a href="books.html">Books</a><a href="awards.html">Honours</a><a href="years.html" aria-current=page>Through the years</a><a href="media.html">Photographs</a><a href="archive.html">Archive</a><a href="contact.html">Contact</a></nav>
+<button class="listen" id="listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg><span id="listenLabel">Listen</span></button>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+</div></header>
+<main><header class="page-head"><div class="bg"><img src="assets/img/concert-seated.jpg" alt="" style="object-position:62% 50%"></div>
+<div class="wrap"><div class="rise"><p class="eyebrow">Mysuru · A musical life</p><h1>Through the years</h1><p>Milestones from a life given to the voice and the veena.</p></div></div></header>
+<div class="zari" role="presentation"></div>
+<section class="wrap split" aria-label="Timeline" style="align-items:start">
+  <div><div class="frame" style="aspect-ratio:4/5"><img src="assets/img/concert-rapt.jpg" alt="Eyes closed, inside the rāga" loading="lazy" style="object-position:62% 30%"></div></div>
+  <div><div class="timeline" id="timeline"></div><a class="link" href="awards.html">Honours and sources <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</section></main>
+<div class="zari thin" role="presentation"></div>
+<footer class="site-foot"><div class="wrap">
+<div><a class="brand" href="index.html"><b>Dr. R. Visweswaran</b><span>Vainika, vocalist and composer · Mysuru</span></a>
+<p style="margin-top:20px"><a href="mailto:ramaiahvisweswaran@gmail.com">ramaiahvisweswaran@gmail.com</a></p></div>
+<nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">The maestro</a><a href="music.html">Music library</a><a href="works.html">Vāggēyakāra</a><a href="books.html">Books</a><a href="awards.html">Honours</a><a href="years.html">Through the years</a><a href="media.html">Photographs</a><a href="archive.html">Archive</a><a href="contact.html">Contact</a></nav>
+<div class="fine"><span>The border across this site is woven from one of his honour shawls.</span><span>Mysuru, Karnataka</span></div>
+</div></footer>
+<dialog id="pop"><button class="close" id="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="content"></div></dialog>
+<div hidden id="player"><div class="now" id="now"></div><button aria-label="Previous recording" onclick="step(-1)">‹</button><audio controls id="sound"></audio><button aria-label="Next recording" onclick="step(1)">›</button><button aria-label="Close player" onclick="stopAudio()">×</button></div>
 <script src="assets/js/site.js"></script>
 </body>
 </html>

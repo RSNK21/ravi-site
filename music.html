@@ -3,25 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Music Library | Dr. R. Visweswaran</title>
-<meta name="description" content="A listening room of recordings by Dr. R. Visweswaran.">
-<link rel="preload" href="assets/fonts/cormorant-garamond-medium.ttf" as="font" type="font/ttf" crossorigin>
+<title>Music library · Dr. R. Visweswaran</title>
+<meta name="description" content="A listening room for the recordings of Dr. R. Visweswaran.">
+<meta name="theme-color" content="#2a1012">
+<meta property="og:title" content="Music library · Dr. R. Visweswaran"><meta property="og:description" content="A listening room for the recordings of Dr. R. Visweswaran."><meta property="og:image" content="https://veenamaestrovisweswaran.com/assets/img/hero-singing.jpg">
+<link rel="preload" href="assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body data-start="music">
-<header><div class=wrap><a class=brand href="index.html">The Veena Maestro<span>Mysuru, India</span></a><button class=listen onclick="listen()"><i class=wave><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i> Listen</button><button id=menu aria-expanded=false aria-controls=contents>Menu</button><nav id=contents><div class=navImage><img id=navPhoto alt="" src="assets/img/photo-03.jpg"></div><div class=navList><a href="index.html">Home</a><a href="about.html">The Maestro</a><a href="music.html">Music Library</a><a href="works.html">Vāggēyakāra</a><a href="books.html">Books & Writings</a><a href="awards.html">Honours</a><a href="years.html">Through the Years</a><a href="media.html">Media</a><a href="archive.html">Digital Archive</a><a href="contact.html">Contact</a></div></nav></div></header>
-<main>
-<article data-page="music" class="active">
-<div class="mast music"><div class=wrap><small>Listening room　 /　 Catalogue preview</small><h2>Music Library</h2><p>100 illustrative recordings spanning six decades. All performance details are fictional. No archival audio is included.</p></div></div>
-<section class="wrap library">
-<div class=tabs><button data-tab=demo>Recordings (100)</button><button data-tab=albums>Discography (13)</button><button data-tab=saved>Saved (0)</button><button data-tab=local>Local MP3s</button><button class=link onclick="$('pick').click()">＋ Open MP3s</button></div>
-<input type=file id=pick multiple hidden accept=".mp3,audio/mpeg">
-<div class=filters><input id=q type=search placeholder="Search title, rāga, venue or ID" aria-label="Search recordings"><select id=raga aria-label="Raga"></select><select id=composer aria-label="Composer"></select><select id=era aria-label="Decade"></select><select id=type aria-label="Form"></select><select id=sort aria-label="Order"><option>Catalogue order</option><option>Newest first</option><option>Oldest first</option><option>Title A–Z</option></select></div>
-<div class="row line"><span id=count aria-live=polite></span><button class=link onclick="reset()">Reset filters</button></div>
-<div id=tracks></div><div class="row page"><button id=prev>← Previous</button><div id=numbers></div><button id=next>Next →</button></div><p id=note class=sub></p></section></article>
-</main>
-<footer><div class=wrap><div class=brand>Dr. R. Visweswaran</div><a href="mailto:ramaiahvisweswaran@gmail.com">ramaiahvisweswaran@gmail.com</a><button onclick="window.scrollTo(0,0)">Back to top ↑</button></div><div class="wrap foot"><a href="index.html">Home</a><a href="about.html">The Maestro</a><a href="music.html">Music Library</a><a href="works.html">Vāggēyakāra</a><a href="books.html">Books & Writings</a><a href="awards.html">Honours</a><a href="years.html">Through the Years</a><a href="media.html">Media</a><a href="archive.html">Digital Archive</a><a href="contact.html">Contact</a></div></footer><dialog id=pop><button id=close aria-label="Close" onclick="$('pop').close()">×</button><div id=content></div></dialog>
-<div hidden id=player class=row><div id=now></div><button aria-label="Previous recording" onclick="step(-1)">❮</button><audio controls id=sound></audio><button aria-label="Next recording" onclick="step(1)">❯</button><button aria-label="Close player" onclick="stopAudio()">✕</button></div>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="index.html"><b>Dr. R. Visweswaran</b><span>The veena maestro of Mysuru</span></a>
+<nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="about.html">The maestro</a><a href="music.html" aria-current=page>Music library</a><a href="works.html">Vāggēyakāra</a><a href="books.html">Books</a><a href="awards.html">Honours</a><a href="years.html">Through the years</a><a href="media.html">Photographs</a><a href="archive.html">Archive</a><a href="contact.html">Contact</a></nav>
+<button class="listen" id="listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg><span id="listenLabel">Listen</span></button>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+</div></header>
+<main><header class="page-head"><div class="bg"><img src="assets/img/veena-yali.jpg" alt="" style="object-position:30% 40%"></div>
+<div class="wrap"><div class="rise"><p class="eyebrow">Listening room · Catalogue preview</p><h1>Music library</h1><p>One hundred sample records laid out over six decades. The performance details are illustrative and no archival audio is attached yet.</p></div></div></header>
+<div class="zari" role="presentation"></div>
+<section class="wrap" style="padding-top:56px" aria-label="Catalogue">
+  <div class="tabs" role="tablist"><button data-tab="demo" role="tab">Recordings (100)</button><button data-tab="albums" role="tab">Discography (13)</button><button data-tab="saved" role="tab">Saved (0)</button><button data-tab="local" role="tab">My MP3s</button><button class="open-mp3" onclick="document.getElementById('pick').click()">Open MP3s</button></div>
+  <input type="file" id="pick" multiple hidden accept=".mp3,audio/mpeg">
+  <div class="filters"><input id="q" type="search" placeholder="Search title, rāga, venue or ID" aria-label="Search recordings"><select id="raga" aria-label="Rāga"></select><select id="composer" aria-label="Composer"></select><select id="era" aria-label="Decade"></select><select id="type" aria-label="Form"></select><select id="sort" aria-label="Order"><option>Catalogue order</option><option>Newest first</option><option>Oldest first</option><option>Title A to Z</option></select></div>
+  <div class="count-row"><span id="count" class="num" aria-live="polite"></span><button onclick="reset()">Reset filters</button></div>
+  <div class="rows" id="tracks"></div>
+  <div class="pager"><button id="prev">Previous</button><div class="nums" id="nums"></div><button id="next">Next</button></div>
+  <p id="note" class="note muted"></p>
+</section></main>
+<div class="zari thin" role="presentation"></div>
+<footer class="site-foot"><div class="wrap">
+<div><a class="brand" href="index.html"><b>Dr. R. Visweswaran</b><span>Vainika, vocalist and composer · Mysuru</span></a>
+<p style="margin-top:20px"><a href="mailto:ramaiahvisweswaran@gmail.com">ramaiahvisweswaran@gmail.com</a></p></div>
+<nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">The maestro</a><a href="music.html">Music library</a><a href="works.html">Vāggēyakāra</a><a href="books.html">Books</a><a href="awards.html">Honours</a><a href="years.html">Through the years</a><a href="media.html">Photographs</a><a href="archive.html">Archive</a><a href="contact.html">Contact</a></nav>
+<div class="fine"><span>The border across this site is woven from one of his honour shawls.</span><span>Mysuru, Karnataka</span></div>
+</div></footer>
+<dialog id="pop"><button class="close" id="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="content"></div></dialog>
+<div hidden id="player"><div class="now" id="now"></div><button aria-label="Previous recording" onclick="step(-1)">‹</button><audio controls id="sound"></audio><button aria-label="Next recording" onclick="step(1)">›</button><button aria-label="Close player" onclick="stopAudio()">×</button></div>
 <script src="assets/js/site.js"></script>
 </body>
 </html>

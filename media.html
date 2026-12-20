@@ -3,18 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Media | Dr. R. Visweswaran</title>
+<title>Photographs · Dr. R. Visweswaran</title>
 <meta name="description" content="Photographs, films and press coverage of Dr. R. Visweswaran.">
-<link rel="preload" href="assets/fonts/cormorant-garamond-medium.ttf" as="font" type="font/ttf" crossorigin>
+<meta name="theme-color" content="#2a1012">
+<meta property="og:title" content="Photographs · Dr. R. Visweswaran"><meta property="og:description" content="Photographs, films and press coverage of Dr. R. Visweswaran."><meta property="og:image" content="https://veenamaestrovisweswaran.com/assets/img/hero-singing.jpg">
+<link rel="preload" href="assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body data-start="media">
-<header><div class=wrap><a class=brand href="index.html">The Veena Maestro<span>Mysuru, India</span></a><button class=listen onclick="listen()"><i class=wave><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i> Listen</button><button id=menu aria-expanded=false aria-controls=contents>Menu</button><nav id=contents><div class=navImage><img id=navPhoto alt="" src="assets/img/photo-03.jpg"></div><div class=navList><a href="index.html">Home</a><a href="about.html">The Maestro</a><a href="music.html">Music Library</a><a href="works.html">Vāggēyakāra</a><a href="books.html">Books & Writings</a><a href="awards.html">Honours</a><a href="years.html">Through the Years</a><a href="media.html">Media</a><a href="archive.html">Digital Archive</a><a href="contact.html">Contact</a></div></nav></div></header>
-<main>
-<article data-page="media" class="active"><section class=wrap><small>From the artist’s collection</small><h2>Photographs &amp; media</h2><div id=photos class=tiles></div><div class=feature><div><small>Film &amp; performance</small><h3>Special projects</h3><p><em>Veena: The Intangible Heritage of India</em> · UNESCO project<br><em>Ananda</em> · Documentary on Visweswaran, University of California<br><em>The Lost Saraswathi</em> · Live in Sweden</p><a class=link href="https://www.veenamaestrovisweswaran.com/media" target=_blank>Original media collection ↗</a></div><div><small>Coverage</small><h3>In the press</h3><a class=link href="https://starofmysore.com/grand-felicitation-to-music-maestro-prof-r-visweswaran/" target=_blank>Star of Mysore · Artist profile ↗</a><p><a class=link href="https://www.veenamaestrovisweswaran.com/portfolio" target=_blank>Portfolio &amp; press reviews ↗</a></p></div></div></section></article>
-</main>
-<footer><div class=wrap><div class=brand>Dr. R. Visweswaran</div><a href="mailto:ramaiahvisweswaran@gmail.com">ramaiahvisweswaran@gmail.com</a><button onclick="window.scrollTo(0,0)">Back to top ↑</button></div><div class="wrap foot"><a href="index.html">Home</a><a href="about.html">The Maestro</a><a href="music.html">Music Library</a><a href="works.html">Vāggēyakāra</a><a href="books.html">Books & Writings</a><a href="awards.html">Honours</a><a href="years.html">Through the Years</a><a href="media.html">Media</a><a href="archive.html">Digital Archive</a><a href="contact.html">Contact</a></div></footer><dialog id=pop><button id=close aria-label="Close" onclick="$('pop').close()">×</button><div id=content></div></dialog>
-<div hidden id=player class=row><div id=now></div><button aria-label="Previous recording" onclick="step(-1)">❮</button><audio controls id=sound></audio><button aria-label="Next recording" onclick="step(1)">❯</button><button aria-label="Close player" onclick="stopAudio()">✕</button></div>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="index.html"><b>Dr. R. Visweswaran</b><span>The veena maestro of Mysuru</span></a>
+<nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="about.html">The maestro</a><a href="music.html">Music library</a><a href="works.html">Vāggēyakāra</a><a href="books.html">Books</a><a href="awards.html">Honours</a><a href="years.html">Through the years</a><a href="media.html" aria-current=page>Photographs</a><a href="archive.html">Archive</a><a href="contact.html">Contact</a></nav>
+<button class="listen" id="listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg><span id="listenLabel">Listen</span></button>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+</div></header>
+<main><header class="page-head"><div class="bg"><img src="assets/img/concert-stage.jpg" alt="" style="object-position:70% 40%"></div>
+<div class="wrap"><div class="rise"><p class="eyebrow">From the artist's collection</p><h1>Photographs and films</h1><p>A recital in Mysuru, seen from the hall, the wings and above the instrument.</p></div></div></header>
+<div class="zari" role="presentation"></div>
+<section class="wrap" aria-label="Photographs"><div class="gallery" id="photos"></div>
+  <div class="cards">
+    <div class="card"><p class="eyebrow">Film and performance</p><h3>Special projects</h3><ul>
+      <li>Veena: The Intangible Heritage of India · UNESCO project</li><li>Ananda · documentary on Visweswaran, University of California</li><li>The Lost Saraswathi · live in Sweden</li></ul>
+      <div class="actions"><a class="link" href="https://www.veenamaestrovisweswaran.com/media" target="_blank" rel="noopener">Original media collection <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+    <div class="card"><p class="eyebrow">Coverage</p><h3>In the press</h3><ul>
+      <li><a class="link" href="https://starofmysore.com/grand-felicitation-to-music-maestro-prof-r-visweswaran/" target="_blank" rel="noopener">Star of Mysore · artist profile <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+      <li><a class="link" href="https://www.veenamaestrovisweswaran.com/portfolio" target="_blank" rel="noopener">Portfolio and press reviews <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li></ul></div>
+  </div>
+</section></main>
+<div class="zari thin" role="presentation"></div>
+<footer class="site-foot"><div class="wrap">
+<div><a class="brand" href="index.html"><b>Dr. R. Visweswaran</b><span>Vainika, vocalist and composer · Mysuru</span></a>
+<p style="margin-top:20px"><a href="mailto:ramaiahvisweswaran@gmail.com">ramaiahvisweswaran@gmail.com</a></p></div>
+<nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">The maestro</a><a href="music.html">Music library</a><a href="works.html">Vāggēyakāra</a><a href="books.html">Books</a><a href="awards.html">Honours</a><a href="years.html">Through the years</a><a href="media.html">Photographs</a><a href="archive.html">Archive</a><a href="contact.html">Contact</a></nav>
+<div class="fine"><span>The border across this site is woven from one of his honour shawls.</span><span>Mysuru, Karnataka</span></div>
+</div></footer>
+<dialog id="pop"><button class="close" id="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="content"></div></dialog>
+<div hidden id="player"><div class="now" id="now"></div><button aria-label="Previous recording" onclick="step(-1)">‹</button><audio controls id="sound"></audio><button aria-label="Next recording" onclick="step(1)">›</button><button aria-label="Close player" onclick="stopAudio()">×</button></div>
 <script src="assets/js/site.js"></script>
 </body>
 </html>
