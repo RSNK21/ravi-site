@@ -18,7 +18,7 @@ const books=[
 const awards=`2024|Sangeetha Vidya Nidhi|JSS Sangeetha Sabha Trust, Mysuru
 2024|Sangeetha Shastra Ratna, Mysore K. Vasudevachar Award of Excellence|25 March
 2024|Ganayogi Bhairavi Kempegowda Prashasti|15 March · Bengaluru
-2024|Sangeet Ratna|Sangeet Natak Akademi
+2024|Akademi Ratna, Fellowship of the Sangeet Natak Akademi|Conferred by the President of India · 6 March · New Delhi
 2024|Veena Vaggeya Vibhushana|12 January · Kalasandesha Pratishtana
 2015|Honorary doctorate|Karnataka State Dr. Gangubai Hangal Music and Performing Arts University
 2014|T. Chowdiah National Award|Government of Karnataka
@@ -101,16 +101,16 @@ if($('roll')){
 }
 
 /* timeline */
-const life=[['1931','Born in Mysuru. He would teach himself both the voice and the veena.'],['1981','Sri Vyasaraja Dharma Samsthanam, Sosale, confers the title Sangeetha Sarvabhouma.'],['2000','Sri Krishna Gana Sabha, Chennai, honours him with Sangeetha Choodamani.'],['2005','Receives the Karnataka Rajyotsava Award.'],['2007','Ananya Publications publishes Facets of Music in English.'],['2015','Forty Kannada essays appear as Sangeetha Shashtra Chinthana Rasayana. An honorary doctorate follows in Mysuru.'],['2024','Presides over the 29th JSS Music Conference in Mysuru and receives the title Sangeetha Vidya Nidhi.']]
+const life=[['1931','Born in Mysuru. He would teach himself both the voice and the veena.'],['1981','Sri Vyasaraja Dharma Samsthanam, Sosale, confers the title Sangeetha Sarvabhouma.'],['2000','Sri Krishna Gana Sabha, Chennai, honours him with Sangeetha Choodamani.'],['2005','Receives the Karnataka Rajyotsava Award.'],['2007','Ananya Publications publishes Facets of Music in English.'],['2015','Forty Kannada essays appear as Sangeetha Shashtra Chinthana Rasayana. An honorary doctorate follows in Mysuru.'],['2024','On 6 March the President of India confers on him the Akademi Ratna, the Fellowship of the Sangeet Natak Akademi. In December he presides over the 29th JSS Music Conference in Mysuru and receives the title Sangeetha Vidya Nidhi.']]
 if($('timeline'))$('timeline').innerHTML=life.map(([y,t])=>'<div><h3>'+y+'</h3><p>'+t+'</p></div>').join('')
 
 /* gallery */
 const photos=[
- ['concert-full','At the veena, in concert'],['concert-close','Fingers on the frets'],['concert-rapt','Eyes closed, inside the rāga'],
- ['concert-singing','Singing as he plays'],['concert-stage','With the mridangam accompanist'],['concert-above','The veena from above'],
- ['concert-listening','Listening to the instrument'],['concert-gaze','A glance toward the hall'],['concert-seated','Seated for the recital'],
- ['concert-2022-a','In concert, 2022'],['concert-2022-b','Explaining a phrase, 2022'],['concert-2022-screen','On stage, with the hall screen above'],
- ['with-veena','With his veena'],['portrait','Portrait'],['vaggeya-visweswari-art','Painting from Vaggeya Visweswari']]
+ ['akademi-ratna','Receiving the Akademi Ratna from the President of India, 2024'],['hero-singing','Singing as he plays'],['concert-close','At the veena, in concert'],
+ ['honour-kalam','With Dr. A. P. J. Abdul Kalam at a felicitation'],['concert-2022-b','Explaining a phrase, 2022'],['veena-still','The yāḷi head and kudam of his veena'],
+ ['concert-seated','Seated for the recital'],['honour-felicitation','A felicitation on stage'],['concert-2022-a','In concert, 2022'],
+ ['with-veena','With his veena'],['concert-trio','With his accompanists'],['portrait','Portrait'],
+ ['concert-2022-c','Singing to the hall, 2022'],['concert-listening','Listening to the instrument'],['vaggeya-visweswari-art','Painting from Vaggeya Visweswari']]
 const src=n=>'assets/img/'+n+'.jpg'
 if($('photos'))$('photos').innerHTML=photos.map(([p,c],i)=>'<button onclick="photo('+i+')"><img src="'+src(p)+'" alt="'+c+'" loading="lazy"><span>'+c+'</span></button>').join('')
 function photo(i){const n=photos.length,[p,c]=photos[i];modal('<img class="large" src="'+src(p)+'" alt="'+c+'"><div class="pop-nav"><button aria-label="Previous photograph" onclick="photo('+((i+n-1)%n)+')">'+icon.left+'</button><span>'+c+' · '+(i+1)+' of '+n+'</span><button aria-label="Next photograph" onclick="photo('+((i+1)%n)+')">'+icon.right+'</button></div>')}
