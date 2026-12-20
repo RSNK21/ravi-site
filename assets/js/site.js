@@ -106,14 +106,82 @@ if($('timeline'))$('timeline').innerHTML=life.map(([y,t])=>'<div><h3>'+y+'</h3><
 
 /* gallery */
 const photos=[
- ['akademi-ratna','Receiving the Akademi Ratna from the President of India, 2024'],['hero-singing','Singing as he plays'],['concert-close','At the veena, in concert'],
- ['honour-kalam','With Dr. A. P. J. Abdul Kalam at a felicitation'],['concert-2022-b','Explaining a phrase, 2022'],['veena-still','The yāḷi head and kudam of his veena'],
- ['concert-seated','Seated for the recital'],['honour-felicitation','A felicitation on stage'],['concert-2022-a','In concert, 2022'],
- ['with-veena','With his veena'],['concert-trio','With his accompanists'],['portrait','Portrait'],
- ['concert-2022-c','Singing to the hall, 2022'],['concert-listening','Listening to the instrument'],['vaggeya-visweswari-art','Painting from Vaggeya Visweswari']]
+ ['akademi-ratna','Receiving the Akademi Ratna from the President of India, 2024','50% 40%'],
+ ['hero-singing','Singing as he plays','40% 30%'],
+ ['honour-kalam','With Dr. A. P. J. Abdul Kalam at a felicitation','50% 30%'],
+ ['concert-close','At the veena, in concert','40% 30%'],
+ ['veena-still','The yāḷi head and kudam of his veena','60% 50%'],
+ ['concert-2022-b','Explaining a phrase, 2022','35% 30%'],
+ ['honour-convocation','At the convocation of the Gangubai Hangal Music University','60% 30%'],
+ ['concert-frets','Fingers on the frets','45% 35%'],
+ ['portrait','Portrait','50% 22%'],
+ ['honour-garland','Garlanded at a felicitation','60% 30%'],
+ ['concert-seated','Seated for the recital','72% 50%'],
+ ['concert-2022-a','In concert, 2022','35% 30%'],
+ ['vaggeya-visweswari-art','Painting from Vaggeya Visweswari','50% 35%'],
+ ['honour-citation','Receiving a citation from the Department of Kannada and Culture','50% 30%'],
+ ['concert-alapana','Inside the ālāpana','45% 30%'],
+ ['with-veena','With his veena','50% 40%'],
+ ['concert-trio','With his accompanists','45% 30%'],
+ ['honour-felicitation','A felicitation on stage','55% 40%'],
+ ['concert-playing','At the veena, from the side of the stage','50% 25%'],
+ ['concert-2022-c','Singing to the hall, 2022','35% 30%'],
+ ['concert-listening','Listening to the instrument','50% 35%']]
 const src=n=>'assets/img/'+n+'.jpg'
-if($('photos'))$('photos').innerHTML=photos.map(([p,c],i)=>'<button onclick="photo('+i+')"><img src="'+src(p)+'" alt="'+c+'" loading="lazy"><span>'+c+'</span></button>').join('')
 function photo(i){const n=photos.length,[p,c]=photos[i];modal('<img class="large" src="'+src(p)+'" alt="'+c+'"><div class="pop-nav"><button aria-label="Previous photograph" onclick="photo('+((i+n-1)%n)+')">'+icon.left+'</button><span>'+c+' · '+(i+1)+' of '+n+'</span><button aria-label="Next photograph" onclick="photo('+((i+1)%n)+')">'+icon.right+'</button></div>')}
+
+/* the stack: cards slide over one another, the current one wide in front,
+   earlier ones tucked behind it to the left. One spring drives everything. */
+if($('deck')){
+  const deck=$('deck'),N=photos.length,still=matchMedia('(prefers-reduced-motion: reduce)').matches
+  deck.innerHTML=photos.map(([p,c,o],i)=>'<div class="card" data-i="'+i+'"><img src="'+src(p)+'" alt="'+c+'" style="object-position:'+o+'"'+(i>3?' loading="lazy"':'')+' draggable="false"><div class="dim"></div></div>').join('')
+  const cards=[...deck.children],dims=cards.map(c=>c.lastChild)
+  let pos=0,target=0,vel=0,raf=0,drag=null,cw=0,last=-1
+  const measure=()=>{cw=cards[0].offsetWidth}
+  function layout(){
+    cards.forEach((el,i)=>{
+      const d=i-pos
+      let x,s,dim,vis=1
+      if(d>=0){x=d*cw*1.04;s=1;dim=0;if(d>1.6)vis=0}
+      else{x=d*cw*.26;s=Math.max(.78,1+d*.055);dim=Math.min(.62,-d*.2);if(d<-6)vis=0}
+      el.style.transform='translate3d('+x.toFixed(2)+'px,0,0) scale('+s.toFixed(4)+')'
+      el.style.zIndex=i;el.style.visibility=vis?'visible':'hidden'
+      dims[i].style.opacity=dim.toFixed(3)
+    })
+    const k=Math.round(Math.min(N-1,Math.max(0,pos)))
+    if(k!==last){last=k;$('cap').textContent=photos[k][1];$('deckCount').textContent=String(k+1).padStart(2,'0')+' of '+N
+      $('deckPrev').disabled=k===0;$('deckNext').disabled=k===N-1
+      cards.forEach((c,i)=>c.setAttribute('aria-hidden',i!==k))}
+  }
+  function tick(){
+    if(!drag){
+      if(still){pos=target;vel=0}
+      else{const f=(target-pos)*.11;vel=vel*.74+f;pos+=vel}
+      if(Math.abs(target-pos)<.0005&&Math.abs(vel)<.0005){pos=target;vel=0;layout();raf=0;return}
+    }
+    layout();raf=requestAnimationFrame(tick)
+  }
+  const run=()=>{if(!raf)raf=requestAnimationFrame(tick)}
+  const go=t=>{target=Math.max(0,Math.min(N-1,Math.round(t)));run()}
+  deck.addEventListener('pointerdown',e=>{if(e.button)return;deck.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,p:pos,t:performance.now(),moved:false,el:e.target.closest('.card'),hist:[[performance.now(),pos]]};deck.classList.add('dragging');run()})
+  deck.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x
+    if(Math.abs(dx)>6)drag.moved=true
+    let p=drag.p-dx/(cw*.62);if(p<0)p=p*.35;if(p>N-1)p=N-1+(p-N+1)*.35
+    pos=p;drag.hist.push([performance.now(),pos]);if(drag.hist.length>6)drag.hist.shift()})
+  const end=e=>{if(!drag)return;deck.classList.remove('dragging')
+    const h=drag.hist,a=h[0],b=h[h.length-1],v=(b[1]-a[1])/Math.max(16,b[0]-a[0])*1000
+    const moved=drag.moved,c=drag.el;drag=null
+    if(!moved){if(c){const i=+c.dataset.i;i===Math.round(pos)?photo(i):go(i)}return}
+    vel=0;go(pos+v*.18)}
+  deck.addEventListener('pointerup',end);deck.addEventListener('pointercancel',end)
+  let wheelT=0
+  deck.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault()
+    pos=Math.max(-.3,Math.min(N-.7,pos+e.deltaX/(cw*.8)));target=pos;run();clearTimeout(wheelT);wheelT=setTimeout(()=>go(pos),120)},{passive:false})
+  deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(target+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(target-1);e.preventDefault()}if(e.key==='Enter')photo(Math.round(target))})
+  $('deckPrev').onclick=()=>go(target-1);$('deckNext').onclick=()=>go(target+1)
+  addEventListener('resize',()=>{measure();layout()})
+  measure();layout()
+}
 
 /* music library */
 let saved=new Set()

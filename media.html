@@ -18,15 +18,22 @@
 <button class="menu" id="menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
 </div></header>
 <main><header class="page-head"><div class="bg"><img src="assets/img/concert-2022-b.jpg" alt="" style="object-position:30% 35%"></div>
-<div class="wrap"><div class="rise"><p class="eyebrow">From the artist's collection</p><h1>Photographs and films</h1><p>Concerts, felicitations and the instrument itself, from the family collection.</p></div></div></header>
+<div class="wrap"><div class="rise"><p class="eyebrow">From the family collection</p><h1>Photographs and films</h1><p>Concerts, felicitations and the instrument itself, across the years.</p></div></div></header>
 <div class="zari" role="presentation"></div>
-<section class="wrap" aria-label="Photographs"><div class="gallery" id="photos"></div>
-  <div class="cards">
-    <div class="card"><p class="eyebrow">Film and performance</p><h3>Special projects</h3><ul>
+<section class="switcher dark" aria-labelledby="gal">
+  <div class="bar"><div><p class="eyebrow">Gallery</p><h2 id="gal">Moments from a life in music</h2></div><span class="deck-hint">Drag, swipe or use the arrow keys</span></div>
+  <div class="deck" id="deck" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photographs"></div>
+  <div class="deck-foot"><div><div class="cap" id="cap" aria-live="polite"></div><div class="count num" id="deckCount"></div></div>
+    <div class="deck-ctrl"><button id="deckPrev" aria-label="Previous photograph"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 6l-6 6 6 6"/></svg></button><button id="deckNext" aria-label="Next photograph"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+</section>
+<section class="wrap" aria-label="Films and press">
+  <div class="cards" style="margin-top:0">
+    <div class="card-lite"><p class="eyebrow">Film and performance</p><h3>Special projects</h3><ul>
       <li>Veena: The Intangible Heritage of India · UNESCO project</li><li>Ananda · documentary on Visweswaran, University of California</li><li>The Lost Saraswathi · live in Sweden</li></ul>
       <div class="actions"><a class="link" href="https://www.veenamaestrovisweswaran.com/media" target="_blank" rel="noopener">Original media collection <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
-    <div class="card"><p class="eyebrow">Coverage</p><h3>In the press</h3><ul>
+    <div class="card-lite"><p class="eyebrow">Coverage</p><h3>In the press</h3><ul>
       <li><a class="link" href="https://starofmysore.com/grand-felicitation-to-music-maestro-prof-r-visweswaran/" target="_blank" rel="noopener">Star of Mysore · artist profile <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+      <li><a class="link" href="https://pib.gov.in/PressReleasePage.aspx?PRID=2012083" target="_blank" rel="noopener">Press Information Bureau · Akademi Ratna <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
       <li><a class="link" href="https://www.veenamaestrovisweswaran.com/portfolio" target="_blank" rel="noopener">Portfolio and press reviews <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li></ul></div>
   </div>
 </section></main>
