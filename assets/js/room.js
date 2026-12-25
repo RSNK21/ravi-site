@@ -2,7 +2,7 @@ const appleMusic='https://music.apple.com/us/album/thillanas-of-mysore-prof-visw
 /* published releases, as listed in site.js */
 const shelf=[
 ['Gravely Beautiful Ragas','Durbar and Arabhi','Sangeetha Cassettes / Crescendo'],
-['Great Ragas','Nayaki and Yadakula Kambhoji','Sangeetha Cassettes'],
+['Great Ragas','Nayaki and Yadukula Kambhoji','Sangeetha Cassettes'],
 ['Soul Stirring Ragas','Ahiri and Devagandhaari','Sangeetha Cassettes'],
 ['Ragas of Dual Identity','Lecture demonstration','Koel Music'],
 ['Thillanas of Prof. R. Visweswaran','His own compositions','Sangeetha Cassettes / Crescendo',appleMusic],

@@ -1,6 +1,6 @@
 const albums=[
 ['Gravely Beautiful Ragas','Durbar · Arabhi','Sangeetha Cassettes / Crescendo'],
-['Great Ragas','Nayaki · Yadakula Kambhoji','Sangeetha Cassettes'],
+['Great Ragas','Nayaki · Yadukula Kambhoji','Sangeetha Cassettes'],
 ['Soul Stirring Ragas','Ahiri · Devagandhaari','Sangeetha Cassettes'],
 ['Ragas of Dual Identity','Lecture demonstration','Koel Music','Lecture demos'],
 ['Thillanas of Prof. R. Visweswaran','Compositions','Sangeetha Cassettes / Crescendo'],
