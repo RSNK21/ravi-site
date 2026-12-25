@@ -60,7 +60,9 @@ Sāmajavaragamana|Hindōḷa|Tyāgarāja|Ādi
 Kōluvaiyunnāḍē|Bhairavi|Tyāgarāja|Ādi
 Raghuvaṃśa Sudhā|Kadanakutūhala|Patnam Subramania Iyer|Ādi`.split('\n').map(x=>x.split('|'))
 const forms=['Composition','Rāga ālāpana','Tāna','Lecture demonstration','Rāga, tāna, pallavi']
-const demo=Array.from({length:100},(_,i)=>{
+/* The 100 records below are invented placeholders. Keep them off until the real catalogue is ready. */
+const showSamples=false
+const demo=Array.from({length:showSamples?100:0},(_,i)=>{
 let n=i%5,j=(Math.floor(i/5)+7*n)%20,[title,r,c,tala]=tunes[j],y=1965+(i*23)%60,k=forms[n],v=['Mysuru','Chennai','Bengaluru','Mumbai','Hyderabad','New Delhi','Pune'][i*3%7]
 return {i,id:'RV-'+String(i+1).padStart(3,'0'),t:[title,r+' ālāpana','Tāna in '+r,'Exploring '+r,r+' rāga, tāna, pallavi'][n],k,r,c:n?'':c,tala:n===4?'Ādi':n?'':tala,y,v,era:10*Math.floor(y/10)+'s',duration:([6,9,5,24,33][n]+i%8)+':'+String((i*17+13)%60).padStart(2,'0')}})
 
@@ -186,11 +188,12 @@ if($('deck')){
 /* music library */
 let saved=new Set()
 try{saved=new Set(JSON.parse(localStorage.getItem('rvSaved')||'[]'))}catch{}
-let local=[],tab='demo',page=0,list=[],queue=[],idx=0
+let local=[],tab=showSamples?'demo':'albums',page=0,list=[],queue=[],idx=0
 const filters={raga:['r','All rāgas'],composer:['c','All composers'],era:['era','All decades'],type:['k','All forms']}
 const describe=r=>[r.id,r.t,r.r,r.k,r.c,r.tala,r.y,r.v,r.d,r.p].filter(Boolean).join(' ')
 if($('tracks')){
   for(let [id,[field,label]] of Object.entries(filters))$(id).innerHTML='<option value="">'+label+'</option>'+[...new Set(demo.map(r=>r[field]).filter(Boolean))].sort((a,b)=>a.localeCompare(b)).map(x=>'<option>'+x+'</option>').join('')
+  for(const t of ['demo','saved'])document.querySelector('[data-tab='+t+']').hidden=!showSamples
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;reset()})
   $('prev').onclick=()=>move(page-1);$('next').onclick=()=>move(page+1)
   $('q').oninput=()=>render();document.querySelectorAll('.filters select').forEach(x=>x.onchange=()=>render())
@@ -246,7 +249,7 @@ function search(){
   $('hits').innerHTML='<p class="muted num">'+results.length+' results</p>'+results.map(([k,t,d,a])=>'<button class="hit" onclick="'+a+'"><small>'+k+'</small><span><strong>'+t+'</strong><span class="meta">'+d+'</span></span>'+icon.arrow+'</button>').join('')
 }
 if($('find')){
-  for(const t of ['Kalyāṇi','Tyāgarāja','Kannada','2024','Gāyaki']){const b=document.createElement('button');b.textContent=t;b.onclick=()=>{$('find').value=t;$('scope').selectedIndex=0;search()};$('chips').append(b)}
+  for(const t of ['Thillanas','Durbar','Kannada','2024','Gāyaki']){const b=document.createElement('button');b.textContent=t;b.onclick=()=>{$('find').value=t;$('scope').selectedIndex=0;search()};$('chips').append(b)}
   $('find').oninput=$('scope').onchange=search;search()
 }
 
