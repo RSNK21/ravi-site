@@ -27,11 +27,13 @@
 .string:hover .main,.string:focus-within .main{color:var(--gold-light)}
 .string .subs{display:flex;background:var(--hall);padding:0 20px;margin-right:-20px;gap:24px;font-size:14px;color:var(--on-dark-2)}
 .string .subs a:hover{color:var(--on-dark)}
+.string .roll{vertical-align:middle}
 /* shelf */
 .shelf-room{padding:96px 0;background:var(--hall-2)}
 .shelf-room h2{margin-bottom:12px}
 .shelf-room .intro{color:var(--on-dark-2);margin-bottom:48px}
-.spines{display:flex;align-items:flex-end;gap:4px;border-bottom:12px solid #59646b}
+.spines{display:flex;align-items:flex-end;gap:4px;}
+.spines-edge{height:36px;background:#3b2a21 url(../img/inlay.jpg) repeat-x center/auto 100%}
 .spine{flex:1;min-width:0;height:344px;writing-mode:vertical-rl;text-align:left;padding:20px 0;display:flex;align-items:center;justify-content:space-between;border-radius:4px 4px 0 0;background:var(--c);color:var(--t);transition:transform .2s var(--ease)}
 .spine b{font:500 18px/24px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .spine::after{content:'';width:32px;height:2px;background:currentColor;opacity:.5;flex:none}
@@ -62,7 +64,7 @@
   .shelf-room,.room .honour{padding:64px 0}
   .string .main{padding:0 12px;margin-left:-12px}
   .string .subs{padding:0 12px;margin-right:-12px}
-  .spines{flex-direction:column;align-items:stretch;border-bottom-width:8px}
+  .spines{flex-direction:column;align-items:stretch;margin-bottom:4px}
   .spine{flex:none;height:48px;writing-mode:horizontal-tb;padding:0 16px;border-radius:4px}
   .spine:hover{transform:none}
   .spine[aria-pressed=true]{transform:translateX(12px);box-shadow:none}

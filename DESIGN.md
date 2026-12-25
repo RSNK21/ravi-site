@@ -14,3 +14,7 @@ Direction for the home page of Dr. R. Visweswaran's site.
 - Sound never starts by itself.
 - Never alter his face in a photograph. Never invent a date, venue, award or recording.
 - To put a recording in the room, fill in `room` at the top of assets/js/room.js.
+- Border: the lotus and leaf inlay (assets/img/inlay.jpg, inlay-frame.jpg) wherever the site has a decorative border.
+- Pointer: a 12px contrast dot. Put data-cursor="Words" on any element and the dot opens into that label over it.
+- Menu labels roll letter by letter. Add class "rolls" to give another link the same movement.
+- The full biodata here leaves out Dr. B.M. Sundaram's postal and email address, which are on page 13 of the original.

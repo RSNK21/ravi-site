@@ -38,9 +38,9 @@ em,i{font-style:normal}
 [hidden]{display:none!important}
 .wrap{width:var(--wrap);margin-inline:auto}
 
-/* zari border: the one signature, a temple-tooth band from his silks */
-.zari{height:36px;background:var(--gold) url(../img/shawl-border.png) repeat-x left center/auto 100%;background-blend-mode:luminosity;border-block:1px solid var(--gold)}
-.zari.thin{height:20px}
+/* the border: lotus and leaf inlay on dark wood, straightened from one photograph */
+.zari{height:56px;background:#3b2a21 url(../img/inlay.jpg) repeat-x center/auto 100%}
+.zari.thin{height:44px}
 
 /* type */
 h1,h2,h3,h4{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.01em;text-wrap:balance}
@@ -103,12 +103,11 @@ section{padding:96px 0}
 .split .prose h2{margin-bottom:24px}
 .prose h3{margin:40px 0 12px}
 
-/* framed photo: a zari edge, like a portrait hung in a sabha */
-.frame{position:relative;padding:12px;background:var(--maroon);border-radius:4px}
-.frame::after{content:'';position:absolute;inset:5px;border:1px solid var(--gold);border-radius:2px;pointer-events:none}
+/* framed photo: the same inlay, mitred at the corners */
+.frame{--fb:36px;position:relative;background:var(--maroon);border:var(--fb) solid #3b2a21;border-image:url(../img/inlay-frame.jpg) 120 round}
 .frame img{width:100%;height:100%;object-fit:cover;border-radius:2px}
 .frame[style*=aspect],.tile .frame{overflow:hidden}
-.frame[style*=aspect] img,.tile .frame img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px)}
+.frame[style*=aspect] img,.tile .frame img{position:absolute;inset:0;width:100%;height:100%}
 .on-ivory{mix-blend-mode:multiply}
 
 /* home hero */
@@ -311,3 +310,51 @@ dialog:has(.large){width:min(94%,1000px);padding:56px 24px 24px}
 
 /* photographs shot in dark halls: screen lifts their black to the grey of the page */
 .hero-photo,.page-head .bg{mix-blend-mode:screen}
+
+@media(max-width:860px){.zari{height:44px}.zari.thin{height:36px}.frame{--fb:28px}}
+
+/* rolling labels: each letter lifts away and its twin rises, 20ms apart */
+.roll{display:inline-block;white-space:nowrap}
+.roll i{display:inline-block;position:relative;overflow:hidden;overflow:clip;white-space:pre;vertical-align:top;line-height:1.5}
+.roll i span{display:block;transition:transform .65s cubic-bezier(.6,0,.12,1) calc(var(--n)*20ms)}
+.roll i span::after{content:attr(data-c);position:absolute;left:0;top:100%}
+@media(hover:hover){a:hover>.roll i span,button:hover>.roll i span{transform:translateY(-100%)}}
+a:focus-visible>.roll i span,button:focus-visible>.roll i span{transform:translateY(-100%)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* contrast dot. Give any element data-cursor="Words" and the dot opens into that label over it */
+.dot{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;mix-blend-mode:difference;opacity:0;transition:opacity .2s var(--ease)}
+.dot.on{opacity:1}
+.dot.says{mix-blend-mode:normal}
+.dot b{position:absolute;left:0;top:0;translate:-50% -50%;display:flex;align-items:center;justify-content:center;width:12px;height:12px;border-radius:6px;background:rgb(255,240,202);color:#2b3136;font:400 16px/20px var(--sans);white-space:nowrap;overflow:hidden;transition:width .4s var(--ease),height .4s var(--ease),border-radius .4s var(--ease),background-color .2s var(--ease)}
+.dot.says b{height:40px;border-radius:8px;background:var(--gold-light)}
+.dot em{display:flex;gap:8px;align-items:center;padding:0 16px;opacity:0;transition:opacity .15s var(--ease)}
+.dot.says em{opacity:1;transition-delay:.12s}
+.dot svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5}
+
+/* biodata drawer, right edge */
+.bio{--w:304px;position:fixed;right:0;top:50%;z-index:25;display:flex;align-items:stretch;transform:translate(var(--w),-50%);transition:transform .5s cubic-bezier(.6,0,.12,1);color:var(--on-dark)}
+.bio.open{transform:translate(0,-50%)}
+.bio-tab{flex:none;align-self:center;width:44px;height:144px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--gold-light);color:#2b3136;border-radius:8px 0 0 8px;font:500 15px/20px var(--sans);transition:background-color .2s var(--ease)}
+.bio-tab:hover{background:#e6d8b6}
+.bio-tab .t{writing-mode:vertical-rl;transform:rotate(180deg)}
+.bio-tab svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;transition:rotate .5s cubic-bezier(.6,0,.12,1)}
+.bio.open .bio-tab svg{rotate:180deg}
+.bio-in{width:var(--w);background:#3a4348;box-shadow:0 8px 32px rgba(47,54,59,.35)}
+.bio-in::before,.bio-in::after{content:'';display:block;height:32px;background:#3b2a21 url(../img/inlay.jpg) repeat-x center/auto 100%}
+.bio-in::after{transform:scaleY(-1)}
+.bio-in p{margin:0;padding:20px 24px 4px;font:400 22px/28px var(--serif);color:var(--on-dark)}
+.bio-in a{position:relative;display:grid;grid-template-columns:1fr 20px;gap:2px 16px;align-items:center;padding:16px 24px;transition:color .2s var(--ease)}
+.bio-in a+a::before{content:'';position:absolute;left:24px;right:24px;top:0;height:1px;background:var(--gold);opacity:.6}
+.bio-in a:last-child{margin-bottom:8px}
+.bio-in a>.roll,.bio-in a>.name{font:500 16px/24px var(--sans)}
+.bio-in small{grid-column:1;font-size:13px;line-height:20px;color:var(--on-dark-2)}
+.bio-in svg{grid-column:2;grid-row:1/3;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
+.bio-in svg .arrow{transition:transform .3s var(--ease)}
+.bio-in a:hover{color:var(--gold-light)}
+.bio-in a:hover .arrow,.bio-in a:focus-visible .arrow{transform:translateY(3px)}
+.bio :focus-visible{outline-color:var(--gold-light);outline-offset:-4px}
+.bio-tab:focus-visible{outline-color:#263f48}
+@media(max-width:860px){.bio{--w:280px;top:auto;bottom:24px;transform:translate(var(--w),0)}.bio.open{transform:none}.bio-tab{width:28px;height:112px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.roll i span,.dot,.dot *,.bio,.bio *{transition:none!important}.roll i span{transform:none!important}}
+@media print{.bio,.dot{display:none}}
