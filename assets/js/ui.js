@@ -50,5 +50,5 @@ addEventListener('pointermove',e=>{
 },{passive:true})
 document.documentElement.addEventListener('mouseleave',()=>dot.classList.remove('on'))
 /* an open dialog covers the page, so the dot moves inside it */
-document.querySelectorAll('dialog').forEach(d=>new MutationObserver(()=>(d.open?d:document.body).append(dot)).observe(d,{attributes:true,attributeFilter:['open']}))
+document.querySelectorAll('dialog').forEach(d=>new MutationObserver(()=>{label(null);(d.open?d:document.body).append(dot)}).observe(d,{attributes:true,attributeFilter:['open']}))
 })()

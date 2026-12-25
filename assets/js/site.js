@@ -92,7 +92,9 @@ $('pop').addEventListener('click',e=>{if(e.target===$('pop'))$('pop').close()})
 const go=(page,id)=>{location.href=page+'.html'+(id?'#'+id:'')}
 
 /* books */
-if($('shelf'))$('shelf').innerHTML=books.map(([t,l,d,p],i)=>'<article id="book'+i+'"><div class="cover"><img alt="Cover of '+t+'" src="'+p+'" loading="lazy"></div><small>'+l+'</small><h4>'+t+'</h4><p class="muted">'+d+'</p></article>').join('')
+if($('shelf'))$('shelf').innerHTML=books.map(([t,l,d,p],i)=>'<article id="book'+i+'"><button class="cover" data-cursor="About this book" aria-label="About '+t+'" onclick="book('+i+')"><img alt="" src="'+p+'" loading="lazy"></button><small>'+l+'</small><h4>'+t+'</h4><p class="muted">'+d+'</p></article>').join('')
+
+function book(i){const [t,l,d,p]=books[i];modal('<p class="eyebrow">'+l+'</p><h3>'+t+'</h3><div class="book-pop"><img src="'+p+'" alt="Cover of '+t+'"><p>'+d+'</p></div>')}
 
 /* honours */
 if($('roll')){
@@ -136,7 +138,7 @@ function photo(i){const n=photos.length,[p,c]=photos[i];modal('<img class="large
    earlier ones tucked behind it to the left. One spring drives everything. */
 if($('deck')){
   const deck=$('deck'),N=photos.length,still=matchMedia('(prefers-reduced-motion: reduce)').matches
-  deck.innerHTML=photos.map(([p,c,o],i)=>'<div class="card" data-i="'+i+'"><img '+(i<4?'src':'data-src')+'="'+src(p)+'" alt="'+c+'" style="object-position:'+o+'" decoding="async" draggable="false"><div class="dim"></div></div>').join('')
+  deck.innerHTML=photos.map(([p,c,o],i)=>'<div class="card" data-cursor="Look closer" data-i="'+i+'"><img '+(i<4?'src':'data-src')+'="'+src(p)+'" alt="'+c+'" style="object-position:'+o+'" decoding="async" draggable="false"><div class="dim"></div></div>').join('')
   const cards=[...deck.children],dims=cards.map(c=>c.lastChild)
   let pos=0,target=0,vel=0,raf=0,drag=null,cw=0,last=-1
   const measure=()=>{cw=cards[0].offsetWidth}
@@ -215,7 +217,7 @@ function render(start=true){
   $('count').textContent=list.length?(page*10+1)+'–'+Math.min(list.length,page*10+10)+' of '+list.length+' '+(rich?'sample records':tab==='albums'?'releases':'files'):'No results'
   $('tracks').innerHTML=list.slice(page*10,page*10+10).map(r=>rich?
     '<div class="entry"><button class="track" onclick="detail('+r.i+')"><span class="id num">'+r.id+'</span><span><strong>'+r.t+'</strong><span class="meta">'+r.r+' · <span class="num">'+r.y+'</span></span></span><span class="form">'+r.k+'<span class="meta">'+(r.c||r.tala||'')+'</span></span><span class="venue">'+r.v+'</span><span class="dur num">'+r.duration+'</span></button><button class="star" aria-label="Save '+r.id+'" aria-pressed="'+saved.has(r.i)+'" onclick="save('+r.i+')">'+icon.star+'</button></div>':
-    '<div class="entry"><button class="track simple" onclick="'+(tab==='albums'?'album('+r.id+')':'start('+r.i+')')+'"><span><strong>'+esc(r.t)+'</strong><span class="meta">'+esc(r.d)+'</span></span><span>'+icon.arrow+'</span></button></div>').join('')
+    '<div class="entry"><button class="track simple"'+(tab==='albums'?' data-cursor="See this release"':'')+' onclick="'+(tab==='albums'?'album('+r.id+')':'start('+r.i+')')+'"><span><strong>'+esc(r.t)+'</strong><span class="meta">'+esc(r.d)+'</span></span><span>'+icon.arrow+'</span></button></div>').join('')
     ||'<p class="note muted">'+(!source.length?(tab==='saved'?'Use the star beside a record to keep it here.':'Choose Open MP3s to listen to files on this device.'):'Try a broader search or reset the filters.')+'</p>'
   $('nums').innerHTML=Array.from({length:total},(_,i)=>'<button class="num'+(i===page?' chosen':'')+'" onclick="move('+i+')">'+(i+1)+'</button>').join('')
   $('prev').disabled=!page;$('next').disabled=page+1>=total

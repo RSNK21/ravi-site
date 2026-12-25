@@ -72,7 +72,7 @@ state()
 
 /* shelf */
 const spines=shelf.map(([t],i)=>{
-  const b=document.createElement('button');b.className='spine';b.title=t
+  const b=document.createElement('button');b.className='spine';b.dataset.cursor='Take it down';b.title=t
   const [c,k]=i===4?wine:cloth[(i*3+(i>4))%5];b.style.cssText=`--c:${c};--t:${k}`
   b.append(Object.assign(document.createElement('b'),{textContent:t}))
   b.onclick=()=>show(i);el('spines').append(b);return b})

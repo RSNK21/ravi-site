@@ -358,3 +358,8 @@ a:focus-visible>.roll i span,button:focus-visible>.roll i span{transform:transla
 @media(max-width:860px){.bio{--w:280px;top:32%}.bio-tab{width:28px;height:112px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.roll i span,.dot,.dot *,.bio,.bio *{transition:none!important}.roll i span{transform:none!important}}
 @media print{.bio,.dot{display:none}}
+
+.shelf .cover{width:100%}
+.book-pop{display:flex;gap:24px;align-items:start}
+.book-pop img{width:120px;box-shadow:0 8px 20px rgba(47,54,59,.18)}
+a.frame{display:block}
