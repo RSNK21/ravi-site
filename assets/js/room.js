@@ -1,18 +1,11 @@
-/* The recording in the room. Put an MP3 in the repo and give its path in src;
-   the button then plays it here instead of opening the link. */
-const room={
-  src:'',
-  title:'Thillanas of Mysore Prof. Visweswaran',
-  note:'His own tillānas, on Apple Music',
-  link:'https://music.apple.com/us/album/thillanas-of-mysore-prof-visweswaran/1784435501'
-}
+const appleMusic='https://music.apple.com/us/album/thillanas-of-mysore-prof-visweswaran/1784435501'
 /* published releases, as listed in site.js */
 const shelf=[
 ['Gravely Beautiful Ragas','Durbar and Arabhi','Sangeetha Cassettes / Crescendo'],
 ['Great Ragas','Nayaki and Yadakula Kambhoji','Sangeetha Cassettes'],
 ['Soul Stirring Ragas','Ahiri and Devagandhaari','Sangeetha Cassettes'],
 ['Ragas of Dual Identity','Lecture demonstration','Koel Music'],
-['Thillanas of Prof. R. Visweswaran','His own compositions','Sangeetha Cassettes / Crescendo',room.link],
+['Thillanas of Prof. R. Visweswaran','His own compositions','Sangeetha Cassettes / Crescendo',appleMusic],
 ['Live in Concert','Live performance','Guild of Transcultural Studies'],
 ['Saraswati Veena Vaibhava','Veena','Sangeetha Cassettes'],
 ['The Lost Saraswati','','Saraswati Project'],
@@ -30,7 +23,7 @@ const still=matchMedia('(prefers-reduced-motion:reduce)')
 const strings=[...document.querySelectorAll('.string')].map((li,i)=>({li,path:li.querySelector('path'),amp:0,t0:0,at:.5,speed:.075-.012*i}))
 let running=false,level=()=>0
 function draw(s,now){
-  const w=1000,mid=30,a=s.amp*Math.exp(-(now-s.t0)/420)+level()*9
+  const w=1000,mid=30,a=s.amp*Math.exp(-(now-s.t0)/420)+level()*10
   const y=a*Math.cos((now-s.t0)*s.speed),x=s.at*w
   s.path.setAttribute('d',a<.15?`M0 ${mid}H${w}`:`M0 ${mid}Q${x} ${mid+2*y} ${w} ${mid}`)
   return a>=.15
@@ -47,25 +40,35 @@ strings.forEach(s=>{
   s.li.addEventListener('focusin',()=>pluck(s,.3))
 })
 
-/* the recording */
-const play=el('play'),sound=el('sound'),label=el('playLabel')
-el('what').textContent=room.title+'. '+room.note
-if(room.src){
-  sound.src=room.src;label.textContent='Play'
-  let ctx
-  play.addEventListener('click',e=>{
-    e.preventDefault()
-    if(!ctx){
-      ctx=new AudioContext();const an=ctx.createAnalyser(),buf=new Uint8Array(an.fftSize=1024)
-      ctx.createMediaElementSource(sound).connect(an);an.connect(ctx.destination)
-      level=()=>{if(sound.paused)return 0;an.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));return m/128}
-    }
-    ctx.resume();sound.paused?sound.play().catch(()=>{el('what').textContent='This recording could not be played'}):sound.pause()
-  })
-  play.removeAttribute('target');play.setAttribute('role','button')
-  sound.onplaying=()=>{document.body.classList.add('playing');label.textContent='Pause';wake()}
-  sound.onpause=sound.onended=()=>{document.body.classList.remove('playing');label.textContent='Play'}
-}else play.href=room.link
+/* the film: silent until asked, and the strings move with its sound */
+const film=el('film'),play=el('play'),hold=el('hold'),label=el('playLabel')
+const run=()=>film.play().catch(()=>{})
+function state(){
+  const heard=!film.muted&&!film.paused
+  document.body.classList.toggle('playing',heard)
+  label.textContent=heard?'Turn the sound off':'Hear him play'
+  hold.classList.toggle('held',film.paused);hold.setAttribute('aria-label',film.paused?'Play the film':'Pause the film')
+  if(heard)wake()
+}
+let ctx
+play.onclick=()=>{
+  if(!film.muted&&!film.paused){film.muted=true;return state()}
+  if(!ctx&&window.AudioContext){
+    ctx=new AudioContext();const an=ctx.createAnalyser(),buf=new Uint8Array(an.fftSize=1024)
+    ctx.createMediaElementSource(film).connect(an);an.connect(ctx.destination)
+    level=()=>{if(film.paused||film.muted)return 0;an.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));return Math.min(1,m/40)}
+  }
+  if(ctx)ctx.resume()
+  film.muted=false;film.volume=1;film.currentTime=0
+  film.play().catch(()=>{film.muted=true;el('what').textContent='The film could not be played here'})
+}
+let held=false
+hold.onclick=()=>{held=!film.paused;film.paused?run():film.pause()}
+film.onplay=film.onpause=film.onvolumechange=state
+/* rest when out of sight, unless he is being listened to */
+if(!still.matches&&!(navigator.connection&&navigator.connection.saveData))
+  new IntersectionObserver(([x])=>{if(x.isIntersecting){if(!held)run()}else if(film.muted)film.pause()},{threshold:.05}).observe(film)
+state()
 
 /* shelf */
 const spines=shelf.map(([t],i)=>{

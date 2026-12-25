@@ -4,29 +4,38 @@
 .room .site-head{background:none;position:absolute;inset:0 0 auto}
 .room .site-head .contact{font-size:14px;color:var(--on-dark-2);padding:12px 0}
 .room .site-head .contact:hover{color:var(--on-dark)}
-.stage{position:relative;min-height:100svh;display:flex;flex-direction:column;padding:0;overflow:hidden}
-.scene{position:relative;flex:1;min-height:420px;display:flex;align-items:center}
-.scene>img{mix-blend-mode:screen;position:absolute;left:0;top:0;width:68%;height:100%;object-fit:cover;object-position:40% 30%;-webkit-mask-image:linear-gradient(90deg,#000 77%,transparent 86%);mask-image:linear-gradient(90deg,#000 77%,transparent 86%);transition:opacity .6s var(--ease)}
-.scene::after{content:'';position:absolute;inset:auto 0 0;height:96px;background:linear-gradient(transparent,var(--hall));pointer-events:none}
-.now-in{position:relative;z-index:1;width:min(34%,460px);margin-left:auto;margin-right:max(24px,calc((100% - 1200px)/2));padding-top:80px}
-.now-in h1{font-size:clamp(40px,4.4vw,68px);margin-bottom:24px}
-.now-in .line{font:400 20px/1.5 var(--serif);color:var(--on-dark-2);margin-bottom:32px}
-.now-in .what{font-size:14px;line-height:20px;color:var(--on-dark-2);margin:16px 0 0}
+/* first screen: his hands fill it, words and strings rest on the lower part */
+.stage{position:relative;min-height:max(100svh,640px);display:flex;flex-direction:column;justify-content:flex-end;padding:0;overflow:hidden;isolation:isolate}
+.stage>video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 72%;filter:saturate(.82)}
+.stage::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(47,54,59,.6),rgba(47,54,59,.1) 20%,rgba(47,54,59,.1) 50%,rgba(47,54,59,.8) 74%,#2f363b);transition:opacity .6s var(--ease)}
+.scene{position:relative;width:var(--wrap);margin:96px auto 0;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.now-in{flex:1;display:grid;grid-template-columns:1fr auto;column-gap:32px;align-items:end;padding-bottom:12px}
+.now-in .actions{grid-column:2;grid-row:1/3}
+.now-in .what{grid-column:1/-1}
+.now-in h1{font-size:clamp(36px,3.4vw,48px);line-height:1.1;margin-bottom:4px}
+.now-in .line{font:400 20px/1.5 var(--serif);color:var(--on-dark);margin-bottom:0;text-wrap:pretty}
+.now-in .actions{margin:0}
+.now-in .what:empty{display:none}
+.now-in .what{font-size:14px;margin:12px 0 0;color:var(--on-dark-2)}
+.hold{flex:none;width:44px;height:44px;margin-bottom:12px;display:grid;place-items:center;border-radius:8px;border:1px solid rgba(241,242,240,.5);background:rgba(47,54,59,.5);transition:background-color .2s var(--ease)}
+.hold:hover{background:#3a4348}
+.hold svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
+.hold .pl,.hold.held .pa{display:none}.hold.held .pl{display:block}
 .room .btn{background:var(--gold-light);color:var(--maroon)}
 .room .btn:hover{background:#e6d8b6}
-.room .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+.room .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
 /* four strings */
 .strings{position:relative;z-index:2;list-style:none;margin:0;padding:0 0 24px}
-.string{position:relative;height:60px}
-.string svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.string path{fill:none;stroke:var(--gold);opacity:.6;vector-effect:non-scaling-stroke;transition:opacity .2s var(--ease),stroke .2s var(--ease)}
+.string{position:relative;height:48px}
+.string svg{position:absolute;inset:0;top:20px;width:100%;height:100%;overflow:visible;pointer-events:none}
+.string path{fill:none;stroke:var(--gold);opacity:.85;vector-effect:non-scaling-stroke;transition:opacity .2s var(--ease),stroke .2s var(--ease)}
 .string:hover path,.string:focus-within path{stroke:var(--gold-light);opacity:1}
 .string .row{position:relative;width:var(--wrap);height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between}
-.string a{background:var(--hall);line-height:44px}
-.string .main{font:400 28px/44px var(--serif);padding:0 20px;margin-left:-20px;transition:color .2s var(--ease)}
+.string a{line-height:44px}
+.string .main{font:400 28px/44px var(--serif);transition:color .2s var(--ease)}
 .string:hover .main,.string:focus-within .main{color:var(--gold-light)}
-.string .subs{display:flex;background:var(--hall);padding:0 20px;margin-right:-20px;gap:24px;font-size:14px;color:var(--on-dark-2)}
-.string .subs a:hover{color:var(--on-dark)}
+.string .subs{display:flex;padding-top:8px;gap:24px;font-size:14px;color:var(--on-dark)}
+.string .subs a:hover{color:var(--gold-light)}
 .string .roll{vertical-align:middle}
 /* shelf */
 .shelf-room{padding:96px 0;background:var(--hall-2)}
@@ -46,24 +55,19 @@
 .room .honour{background:var(--hall);padding:96px 0}
 .room .honour .wrap{padding:0}
 .sleeve .link{justify-self:start}
-.now-in .line{text-wrap:pretty}
 /* the room goes quiet while he plays */
 .room.playing .shelf-room,.room.playing .honour,.room.playing .site-foot,.room.playing .subs{opacity:.35;transition:opacity .6s var(--ease)}
 .room .site-head .brand,.shelf-room,.honour,.site-foot,.subs{transition:opacity .6s var(--ease)}
 @media(max-width:860px){
-  .stage{min-height:0}
-  .scene{display:block;min-height:0}
-  .scene>img{position:static;width:100%;height:92vw;max-height:560px;object-position:38% 30%;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
-  .scene::after{display:none}
-  .now-in{width:auto;margin:0 24px;padding:0 0 32px}
-  .now-in h1{margin-top:-24px;margin-bottom:16px}
-  .now-in .line{margin-bottom:24px}
-  .string{height:64px}
+  .stage>video{object-position:44% 40%}
+  .scene{margin-top:280px}
+  .now-in{display:block}
+  .now-in .line{font-size:18px}
+  .now-in .actions{margin-top:16px;gap:12px 20px}
+  .string{height:52px}
   .string .subs{gap:16px}
   .string .subs a:nth-child(n+3){display:none}
   .shelf-room,.room .honour{padding:64px 0}
-  .string .main{padding:0 12px;margin-left:-12px}
-  .string .subs{padding:0 12px;margin-right:-12px}
   .spines{flex-direction:column;align-items:stretch;margin-bottom:4px}
   .spine{flex:none;height:48px;writing-mode:horizontal-tb;padding:0 16px;border-radius:4px}
   .spine:hover{transform:none}

@@ -355,6 +355,6 @@ a:focus-visible>.roll i span,button:focus-visible>.roll i span{transform:transla
 .bio-in a:hover .arrow,.bio-in a:focus-visible .arrow{transform:translateY(3px)}
 .bio :focus-visible{outline-color:var(--gold-light);outline-offset:-4px}
 .bio-tab:focus-visible{outline-color:#263f48}
-@media(max-width:860px){.bio{--w:280px;top:auto;bottom:24px;transform:translate(var(--w),0)}.bio.open{transform:none}.bio-tab{width:28px;height:112px;font-size:14px}}
+@media(max-width:860px){.bio{--w:280px;top:32%}.bio-tab{width:28px;height:112px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.roll i span,.dot,.dot *,.bio,.bio *{transition:none!important}.roll i span{transform:none!important}}
 @media print{.bio,.dot{display:none}}

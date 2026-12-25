@@ -224,7 +224,7 @@ function render(start=true){
 function move(i){page=i;render(false);$('count').scrollIntoView({block:'center'})}
 function save(i){saved.has(i)?saved.delete(i):saved.add(i);try{localStorage.setItem('rvSaved',JSON.stringify([...saved]))}catch{}if($('tracks'))render(false)}
 function detail(i){const r=demo[i];modal('<p class="eyebrow">Sample record · '+r.id+'</p><h3>'+r.t+'</h3>'+Object.entries({'Rāga':r.r,'Composer':r.c,'Tāḷa':r.tala,'Form':r.k,'Location':r.v,'Year':r.y,'Duration':r.duration}).filter(x=>x[1]).map(([x,y])=>'<div class="fact"><span>'+x+'</span><span class="num">'+y+'</span></div>').join('')+'<p class="muted" style="margin-top:16px">This record shows how the catalogue will look. No audio is attached.</p><div class="actions"><button class="btn" onclick="save('+i+');detail('+i+')">'+(saved.has(i)?'Remove from saved':'Save this record')+'</button></div>')}
-function album(i){const r=albums[i];modal('<p class="eyebrow">Published release</p><h3>'+r.t+'</h3><p>'+r.d+'</p><p class="muted">'+r.p+'</p><div class="actions"><a class="link" target="_blank" rel="noopener" href="'+(i===4?'https://music.apple.com/us/album/thillanas-of-mysore-prof-visweswaran/1784435501':'https://www.veenamaestrovisweswaran.com/albums')+'">'+(i===4?'Listen on Apple Music':'Discography details')+'</a></div>')}
+function album(i){const r=albums[i];modal('<p class="eyebrow">Published release</p><h3>'+r.t+'</h3><p>'+r.d+'</p><p class="muted">'+r.p+'</p>'+(i===4?'<div class="actions"><a class="link" target="_blank" rel="noopener" href="https://music.apple.com/us/album/thillanas-of-mysore-prof-visweswaran/1784435501">Listen on Apple Music</a></div>':''))}
 
 /* player */
 const audio=$('sound')
