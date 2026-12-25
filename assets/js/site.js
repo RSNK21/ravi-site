@@ -254,4 +254,4 @@ if($('find')){
 }
 
 /* arriving at #book2 or #a5: bring it into view */
-addEventListener('load',()=>{const t=location.hash&&document.getElementById(location.hash.slice(1));if(t){t.scrollIntoView({block:'center'});t.animate([{backgroundColor:'rgba(196,154,79,.28)'},{backgroundColor:'transparent'}],{duration:2400,easing:'ease-out'})}})
+addEventListener('load',()=>{const t=location.hash&&document.getElementById(location.hash.slice(1));if(t){t.scrollIntoView({block:'center'});t.animate([{backgroundColor:'rgba(182,154,89,.28)'},{backgroundColor:'transparent'}],{duration:2400,easing:'ease-out'})}})

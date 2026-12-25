@@ -21,7 +21,8 @@ const shelf=[
 ['Daasa Vandane','','Prabhat Studios'],
 ['Srinivasa Raaga Lahari','','TTD'],
 ['Srinivasa Naada Lahari','','TTD']]
-const cloth=[['#861a1a','#f6ead6'],['#c49a4f','#2a1012'],['#5a3322','#f6ead6'],['#f4e8d2','#2a1612'],['#3a1618','#e3b85a']]
+const cloth=[['#263f48','#f1f2f0'],['#b69a59','#2b3136'],['#6c7880','#ffffff'],['#d8c69c','#2b3136'],['#4d585f','#f1f2f0']]
+const wine=['#6c3035','#f1f2f0']
 const el=id=>document.getElementById(id)
 
 /* strings */
@@ -69,7 +70,7 @@ if(room.src){
 /* shelf */
 const spines=shelf.map(([t],i)=>{
   const b=document.createElement('button');b.className='spine';b.title=t
-  const [c,k]=cloth[(i*3+(i>4))%5];b.style.cssText=`--c:${c};--t:${k}`
+  const [c,k]=i===4?wine:cloth[(i*3+(i>4))%5];b.style.cssText=`--c:${c};--t:${k}`
   b.append(Object.assign(document.createElement('b'),{textContent:t}))
   b.onclick=()=>show(i);el('spines').append(b);return b})
 function show(i){
